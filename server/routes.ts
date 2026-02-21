@@ -132,7 +132,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.post(api.supplyChain.createEvent.path, isAuthenticated, async (req: any, res) => {
     try {
       const input = api.supplyChain.createEvent.input.parse(req.body);
-      const item = await storage.createSupplyChainEvent(req.user.claims.sub, Number(req.params.orderId), input);
+      const item = await storage.createSupplyChainEvent(req.user.claims.sub, Number(req.params.orderId), {
+        ...input,
+        orderId: Number(req.params.orderId)
+      });
       res.status(201).json(item);
     } catch (err) {
       if (err instanceof z.ZodError) return res.status(400).json({ message: err.errors[0].message });

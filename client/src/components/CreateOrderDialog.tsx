@@ -68,7 +68,8 @@ export function CreateOrderDialog() {
     if (!selectedItem) return;
 
     // Calculate total price automatically if possible, or use input
-    const price = selectedItem.price ? Number(selectedItem.price) * data.quantity : data.totalPrice;
+    const itemPrice = (selectedItem as any).price;
+    const price = itemPrice ? Number(itemPrice) * data.quantity : data.totalPrice;
 
     // Determine seller based on item owner
     // For raw materials: supplierId
@@ -138,7 +139,7 @@ export function CreateOrderDialog() {
                 {availableItems?.map((item) => (
                   <SelectItem key={item.id} value={item.id.toString()}>
                     {item.name} 
-                    {item.price && ` - $${item.price}`}
+                    {(item as any).price && ` - $${(item as any).price}`}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -161,8 +162,8 @@ export function CreateOrderDialog() {
             <div className="space-y-2">
               <Label>Total Price (Est.)</Label>
               <div className="h-10 px-3 py-2 border rounded-md bg-muted text-muted-foreground">
-                ${selectedItem?.price 
-                  ? (Number(selectedItem.price) * (form.watch("quantity") || 0)).toFixed(2)
+                ${(selectedItem as any)?.price 
+                  ? (Number((selectedItem as any).price) * (form.watch("quantity") || 0)).toFixed(2)
                   : "0.00"}
               </div>
             </div>
